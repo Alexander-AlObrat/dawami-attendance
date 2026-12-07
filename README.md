@@ -1,27 +1,78 @@
-# Dawami — Attendance & Multi-Shift Tracking App
+[العربية](README.ar.md) | English
 
-A Flutter application for lightweight daily attendance tracking, multi-shift work management, analytics charts, PDF report generation, and encrypted offline backups.
+# Dawami — Attendance & Multi-Shift Tracker | دوامي
 
-## Features
+> **A lightweight, fast Flutter application for daily attendance tracking, multi-shift scheduling, analytics charts, PDF reporting, and encrypted local backups.**  
+> **Developed by Eskander AlObrat**
 
-- **Attendance & Multi-Shift Entry:** Record daily shifts and supermarket visits (`attendance_entry_screen.dart`, `supermarkets_screen.dart`).
-- **Analytics Dashboard:** Visual summaries and charts built with `fl_chart` (`dashboard_screen.dart`, `analytics_engine.dart`, `analytics_charts.dart`).
-- **PDF Reports:** Generate, preview, and share formatted Arabic-friendly PDF attendance reports using `pdf` and `printing` (`pdf_report_service.dart`, `pdf_preview_screen.dart`).
-- **Encrypted Local Backups:** AES-256-CBC + HMAC-SHA256 encrypted `.dawami` backup export/restore (`backup_service.dart`, `backup_screen.dart`).
-- **Light & Dark Themes + Localization:** Material 3 UI with `flutter_localizations` and persistent preferences via `shared_preferences`.
+[![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Windows%20%7C%20Web-blue.svg)](#)
+[![Framework](https://img.shields.io/badge/Flutter-3.x%20%7C%20Dart%203-02569B.svg)](#)
+[![Security](https://img.shields.io/badge/Backup-AES--256--CBC%20%2B%20HMAC-green.svg)](#)
+[![Version](https://img.shields.io/badge/Version-1.1.0--beta.3-purple.svg)](https://github.com/Alexander-AlObrat/dawami-attendance/releases)
+[![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-red.svg)](./LICENSE)
 
-## Getting Started
+---
+
+## 📥 Download Latest Releases (Windows & Android)
+
+Builds are automatically compiled by **GitHub Actions** and published under **Releases** whenever a version tag (e.g., `v1.1.0`) is pushed:
+
+| Platform | Download |
+|---|---|
+| **Windows (x64)** | [![Download Windows](https://img.shields.io/badge/Download-Windows%20(.zip)-0078D6?style=for-the-badge&logo=windows)](https://github.com/Alexander-AlObrat/dawami-attendance/releases/latest/download/dawami-attendance-windows-x64.zip) |
+| **Android (APK)** | [![Download Android](https://img.shields.io/badge/Download-Android%20(.apk)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Alexander-AlObrat/dawami-attendance/releases/latest/download/dawami-attendance-android.apk) |
+| **All Releases** | [View All Releases](https://github.com/Alexander-AlObrat/dawami-attendance/releases) |
+
+---
+
+## 🔒 Copyright & Portfolio Notice
+
+**All Rights Reserved © 2026 Eskander AlObrat.**  
+This repository is made publicly visible strictly as a **portfolio and proof-of-work showcase**.  
+This is **NOT** open-source software. Copying, modifying, distributing, or using this source code (personally or commercially) without explicit prior written permission from the author is strictly prohibited. See [`LICENSE`](./LICENSE).
+
+---
+
+## ✨ Key Features
+
+- **Multi-Shift Attendance Logging:** Track morning and evening shifts, official vs. actual check-in/out times, and location assignments (`attendance_entry_screen.dart`, `supermarkets_screen.dart`).
+- **Analytics Engine & Interactive Charts:** Compute worked hours, expected workdays, holidays, and delay minutes with `fl_chart` visualizations (`analytics_engine.dart`, `analytics_charts.dart`, `dashboard_screen.dart`).
+- **Arabic-Ready PDF Reports:** Generate, preview, print, and share structured PDF attendance reports with bundled `Amiri` Arabic fonts (`pdf_report_service.dart`, `pdf_preview_screen.dart`).
+- **Encrypted Offline Backups (`.dawami`):** Export and restore local backups protected with **AES-256-CBC** encryption and **HMAC-SHA256** integrity verification (`backup_service.dart`, `backup_screen.dart`).
+- **Themes & Localization:** Material 3 Light/Dark/System themes, Arabic localization (`flutter_localizations`), onboarding flow, and animated skeleton loaders (`home_shell.dart`, `settings_screen.dart`, `skeleton_loader.dart`).
+
+---
+
+## 🏗️ Architecture
+
+```text
+lib/
+├── main.dart                         # App bootstrap, Material 3 themes, localization
+├── models/                           # AppSettings, DailyRecord, ShiftEntry, Supermarket
+├── services/                         # StorageService, AnalyticsEngine, BackupService, PdfReportService
+├── screens/                          # Splash, Onboarding, HomeShell, Dashboard, Entry, Supermarkets, PDF, Backup, Settings
+└── widgets/                          # AnalyticsCharts, SkeletonLoader
+```
+
+---
+
+## 🚀 Getting Started (Local Development)
 
 ```bash
 flutter pub get
 flutter run --dart-define-from-file=env.local.json
 ```
 
-For production builds, provide your backup encryption secret via `--dart-define=BACKUP_SECRET=...` (or `env.local.json`, which is ignored by Git).
+For production builds, pass your backup encryption secret via `--dart-define=BACKUP_SECRET=...` (or create a local gitignored `env.local.json`).
 
-## Testing
+---
 
+## 🧪 Tests & CI/CD
+
+Run static analysis and unit tests locally:
 ```bash
 flutter analyze
 flutter test
 ```
+
+Every push to `main` runs `flutter analyze` and `flutter test` via GitHub Actions, and pushing any `v*` tag automatically builds and publishes Windows and Android releases.
