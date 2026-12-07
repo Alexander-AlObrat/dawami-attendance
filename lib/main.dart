@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'config/app_config.dart';
 import 'screens/splash_screen.dart';
+import 'services/demo_data_service.dart';
 import 'services/storage_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final storageService = await StorageService.init();
+  if (AppConfig.isDemoMode) {
+    await DemoDataService.ensureSeeded(storageService);
+  }
   final themeNotifier = ValueNotifier<ThemeMode>(storageService.loadThemeMode());
 
   runApp(AttendanceApp(

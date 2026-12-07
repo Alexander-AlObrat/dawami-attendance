@@ -62,14 +62,7 @@ jobs:
         run: flutter pub get
 
       - name: Build release APK
-        env:
-          BACKUP_SECRET: ${{ secrets.BACKUP_SECRET }}
-        run: |
-          if [ -n "$BACKUP_SECRET" ]; then
-            flutter build apk --release --dart-define=BACKUP_SECRET="$BACKUP_SECRET"
-          else
-            flutter build apk --release
-          fi
+        run: flutter build apk --release --dart-define=DEMO_MODE=true
 
       - name: Rename APK artifact
         run: cp build/app/outputs/flutter-apk/app-release.apk dawami-attendance-android.apk
@@ -100,14 +93,7 @@ jobs:
 
       - name: Build Windows release
         shell: pwsh
-        env:
-          BACKUP_SECRET: ${{ secrets.BACKUP_SECRET }}
-        run: |
-          if ($env:BACKUP_SECRET) {
-            flutter build windows --release --dart-define=BACKUP_SECRET="$env:BACKUP_SECRET"
-          } else {
-            flutter build windows --release
-          }
+        run: flutter build windows --release --dart-define=DEMO_MODE=true
 
       - name: Package Windows release zip
         shell: pwsh

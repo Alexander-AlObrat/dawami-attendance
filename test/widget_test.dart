@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:attendance_app/config/app_config.dart';
 import 'package:attendance_app/models/app_settings.dart';
 import 'package:attendance_app/models/daily_record.dart';
 import 'package:attendance_app/models/shift_entry.dart';
 import 'package:attendance_app/models/supermarket.dart';
 import 'package:attendance_app/services/analytics_engine.dart';
 import 'package:attendance_app/services/backup_service.dart';
+import 'package:attendance_app/services/demo_data_service.dart';
 import 'package:attendance_app/services/pdf_report_service.dart';
 import 'package:attendance_app/services/storage_service.dart';
 
@@ -70,7 +72,7 @@ void main() {
       accountEmail: 'test@gmail.com',
     );
 
-    expect(encrypted.startsWith('DAWAMI_V1:'), isTrue);
+    expect(encrypted.startsWith('${BackupService.magicPrefix}:'), isTrue);
     expect(encrypted.contains('الفرع الأول'), isFalse); // Must be encrypted!
 
     // Clear and restore
@@ -83,11 +85,31 @@ void main() {
     expect(restored.accountEmail, 'test@gmail.com');
     expect(storage.loadSupermarkets().length, 1);
 
+    // Production backups must never be accepted in Demo Mode
+    if (AppConfig.isDemoMode) {
+      expect(
+        () => BackupService.decryptBackupString('DAWAMI_V1:iv:cipher:mac'),
+        throwsFormatException,
+      );
+    }
+
     // Tampered data must throw FormatException
     expect(
       () => BackupService.decryptBackupString('${encrypted}tampered'),
       throwsFormatException,
     );
+  });
+
+  test('DemoDataService seeds synthetic demo data cleanly in Demo Mode', () async {
+    SharedPreferences.setMockInitialValues({});
+    final storage = await StorageService.init();
+
+    await DemoDataService.applyDemoData(storage);
+
+    expect(storage.hasSeededDemo(), isTrue);
+    expect(storage.loadSupermarkets().length, 3);
+    expect(storage.loadRecords(), isNotEmpty);
+    expect(storage.loadSettings().employeeId, 'DEMO-101');
   });
 
   test('PdfReportService generates valid PDF with bundled Arabic fonts and profile', () async {

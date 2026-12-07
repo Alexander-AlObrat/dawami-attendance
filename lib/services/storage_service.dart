@@ -14,6 +14,7 @@ class StorageService {
   static const _keyDriveEmail = 'app_drive_email';
   static const _keyLastDriveBackup = 'app_last_drive_backup';
   static const _keyDriveBackupData = 'app_drive_backup_data';
+  static const _keyDemoSeeded = 'app_demo_seeded';
 
   final SharedPreferences _prefs;
 
@@ -75,6 +76,10 @@ class StorageService {
 
   String? getDriveBackupData() => _prefs.getString(_keyDriveBackupData);
   Future<void> setDriveBackupData(String data) => _prefs.setString(_keyDriveBackupData, data);
+
+  // Demo seeding tracking
+  bool hasSeededDemo() => _prefs.getBool(_keyDemoSeeded) ?? false;
+  Future<void> setDemoSeeded(bool seeded) => _prefs.setBool(_keyDemoSeeded, seeded);
 
   // Clear all data
   Future<void> clearAll() async {

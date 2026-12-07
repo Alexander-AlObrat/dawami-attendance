@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:encrypt/encrypt.dart' as enc;
 import 'package:path_provider/path_provider.dart';
+import '../config/app_config.dart';
 import '../models/app_settings.dart';
 import '../models/daily_record.dart';
 import '../models/supermarket.dart';
@@ -30,15 +31,18 @@ class BackupService {
     'BACKUP_SECRET',
     defaultValue: 'DEV_ONLY_CHANGE_BACKUP_SECRET',
   );
-  static const String _magicPrefix = 'DAWAMI_V1';
+  static const String _demoSecret = 'DAWAMI_PUBLIC_DEMO_KEY_NOT_FOR_REAL_DATA';
+
+  static String get _effectiveSecret => AppConfig.isDemoMode ? _demoSecret : _appSecret;
+  static String get magicPrefix => AppConfig.isDemoMode ? 'DAWAMI_DEMO_V1' : 'DAWAMI_V1';
 
   static enc.Key _deriveAesKey() {
-    final hash = sha256.convert(utf8.encode('${_appSecret}_AES')).bytes;
+    final hash = sha256.convert(utf8.encode('${_effectiveSecret}_AES')).bytes;
     return enc.Key.fromBase64(base64Encode(hash));
   }
 
   static List<int> _deriveHmacKey() {
-    return sha256.convert(utf8.encode('${_appSecret}_HMAC')).bytes;
+    return sha256.convert(utf8.encode('${_effectiveSecret}_HMAC')).bytes;
   }
 
   static String _computeHmac(String data) {
@@ -57,9 +61,10 @@ class BackupService {
 
     final payload = <String, dynamic>{
       'app': 'dawami_attendance',
+      'demo': AppConfig.isDemoMode,
       'version': 1,
       'createdAt': DateTime.now().toIso8601String(),
-      'accountEmail': accountEmail,
+      'accountEmail': AppConfig.isDemoMode ? (accountEmail ?? 'demo@example.com') : accountEmail,
       'settings': settings.toJson(),
       'supermarkets': supermarkets.map((s) => s.toJson()).toList(),
       'records': records.map((k, v) => MapEntry(k, v.toJson())),
@@ -74,14 +79,17 @@ class BackupService {
     final body = '${iv.base64}:${encrypted.base64}';
     final mac = _computeHmac(body);
 
-    return '$_magicPrefix:$body:$mac';
+    return '$magicPrefix:$body:$mac';
   }
 
   /// Decrypts and validates an encrypted backup string.
   static BackupData decryptBackupString(String encryptedContent) {
     final trimmed = encryptedContent.trim();
     final parts = trimmed.split(':');
-    if (parts.length != 4 || parts[0] != _magicPrefix) {
+    if (parts.length != 4 || parts[0] != magicPrefix) {
+      if (AppConfig.isDemoMode && parts.isNotEmpty && parts[0] == 'DAWAMI_V1') {
+        throw const FormatException('هذا الإصدار التجريبي (Demo) لا يسمح باستيراد ملفات النسخ الفعلية.');
+      }
       throw const FormatException('صيغة الملف غير صالحة أو غير مدعومة من التطبيق.');
     }
 

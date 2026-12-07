@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../config/app_config.dart';
 import '../services/storage_service.dart';
 import 'home_shell.dart';
 import 'onboarding_screen.dart';
@@ -145,6 +146,23 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                     color: theme.hintColor,
                   ),
                 ),
+                if (AppConfig.isDemoMode) ...[
+                  const SizedBox(height: 12),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.tertiaryContainer,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Text(
+                      'نسخة تجريبية • Demo Edition',
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: theme.colorScheme.onTertiaryContainer,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 36),
                 SizedBox(
                   width: 140,

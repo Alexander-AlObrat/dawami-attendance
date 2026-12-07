@@ -8,7 +8,8 @@
 [![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Windows%20%7C%20Web-blue.svg)](#)
 [![Framework](https://img.shields.io/badge/Flutter-3.x%20%7C%20Dart%203-02569B.svg)](#)
 [![Security](https://img.shields.io/badge/Backup-AES--256--CBC%20%2B%20HMAC-green.svg)](#)
-[![Version](https://img.shields.io/badge/Version-1.1.0--beta.3-purple.svg)](https://github.com/Alexander-AlObrat/dawami-attendance/releases)
+[![Mode](https://img.shields.io/badge/Edition-Public%20Demo%20Mode-orange.svg)](#)
+[![Version](https://img.shields.io/badge/Version-1.1.0-purple.svg)](https://github.com/Alexander-AlObrat/dawami-attendance/releases)
 [![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-red.svg)](./LICENSE)
 
 ---
@@ -30,6 +31,8 @@ Builds are automatically compiled by **GitHub Actions** and published under **Re
 **All Rights Reserved © 2026 Eskander AlObrat.**  
 This repository is made publicly visible strictly as a **portfolio and proof-of-work showcase**.  
 This is **NOT** open-source software. Copying, modifying, distributing, or using this source code (personally or commercially) without explicit prior written permission from the author is strictly prohibited. See [`LICENSE`](./LICENSE).
+
+> **Demo Mode Isolation:** Public builds and GitHub Releases default to `DEMO_MODE=true`, pre-loading synthetic sample locations and attendance logs (`DemoDataService`), using an isolated demo backup prefix (`DAWAMI_DEMO_V1`), and rejecting real production backup files (`DAWAMI_V1`) so no real data can ever be exposed.
 
 ---
 

@@ -8,7 +8,8 @@
 [![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Windows%20%7C%20Web-blue.svg)](#)
 [![Framework](https://img.shields.io/badge/Flutter-3.x%20%7C%20Dart%203-02569B.svg)](#)
 [![Security](https://img.shields.io/badge/Backup-AES--256--CBC%20%2B%20HMAC-green.svg)](#)
-[![Version](https://img.shields.io/badge/Version-1.1.0--beta.3-purple.svg)](https://github.com/Alexander-AlObrat/dawami-attendance/releases)
+[![Mode](https://img.shields.io/badge/Edition-Public%20Demo%20Mode-orange.svg)](#)
+[![Version](https://img.shields.io/badge/Version-1.1.0-purple.svg)](https://github.com/Alexander-AlObrat/dawami-attendance/releases)
 [![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-red.svg)](./LICENSE)
 
 ---
@@ -30,6 +31,8 @@
 **جميع الحقوق محفوظة © 2026 اسكندر العبرات.**  
 تم نشر هذا المستودع بشكل عام **لغرض العرض المهني وإثبات الخبرة البرمجية (Portfolio Showcase) فقط**.  
 لا يُعد هذا المشروع مفتوح المصدر؛ **يُمنع منعاً باتاً** نسخ الكود أو تعديله أو إعادة توزيعه أو استخدامه تجارياً أو شخصياً أو نسبته لغير صاحبه دون إذن خطي مسبق. راجع ملف [`LICENSE`](./LICENSE).
+
+> **عزل النسخة التجريبية (Demo Mode):** تعمل النسخ العامة وإصدارات GitHub Releases افتراضياً بوضع `DEMO_MODE=true` مع بيانات افتراضية جاهزة للعرض (`DemoDataService`)، وصيغة نسخ احتياطي معزولة (`DAWAMI_DEMO_V1`) ترفض استيراد ملفات النسخ الفعلية (`DAWAMI_V1`) لضمان عدم تسريب أي بيانات حقيقية.
 
 ---
 

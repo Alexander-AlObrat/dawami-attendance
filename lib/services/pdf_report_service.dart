@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:intl/intl.dart';
+import '../config/app_config.dart';
 import '../models/app_settings.dart';
 import '../models/supermarket.dart';
 import 'analytics_engine.dart';
@@ -152,8 +153,12 @@ class PdfReportService {
                 style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey600),
               ),
               pw.Text(
-                'الحالة: كشف رسمي معتمد',
-                style: pw.TextStyle(fontSize: 9, fontWeight: pw.FontWeight.bold, color: PdfColors.green800),
+                AppConfig.isDemoMode ? 'الحالة: نسخة تجريبية (Demo)' : 'الحالة: كشف رسمي معتمد',
+                style: pw.TextStyle(
+                  fontSize: 9,
+                  fontWeight: pw.FontWeight.bold,
+                  color: AppConfig.isDemoMode ? PdfColors.orange800 : PdfColors.green800,
+                ),
               ),
             ],
           ),

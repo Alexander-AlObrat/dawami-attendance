@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../config/app_config.dart';
+import '../services/demo_data_service.dart';
 import '../services/storage_service.dart';
 import 'backup_screen.dart';
 import 'dashboard_screen.dart';
@@ -29,6 +31,15 @@ class _HomeShellState extends State<HomeShell> {
     _supermarketsKey.currentState?.reloadData();
   }
 
+  Future<void> _resetDemoData() async {
+    await DemoDataService.applyDemoData(widget.storageService);
+    _refreshAll();
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('تمت إعادة ضبط البيانات التجريبية بنجاح')),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final pages = [
@@ -55,9 +66,54 @@ class _HomeShellState extends State<HomeShell> {
     ];
 
     return Scaffold(
-      body: IndexedStack(
-        index: _currentIndex,
-        children: pages,
+      body: Column(
+        children: [
+          if (AppConfig.isDemoMode)
+            Material(
+              color: Theme.of(context).colorScheme.tertiaryContainer,
+              child: SafeArea(
+                bottom: false,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.science_outlined,
+                        size: 18,
+                        color: Theme.of(context).colorScheme.onTertiaryContainer,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          'نسخة تجريبية (Demo) — بيانات افتراضية للعرض فقط',
+                          style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                                color: Theme.of(context).colorScheme.onTertiaryContainer,
+                                fontWeight: FontWeight.w600,
+                              ),
+                        ),
+                      ),
+                      TextButton.icon(
+                        onPressed: _resetDemoData,
+                        style: TextButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                          minimumSize: Size.zero,
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        ),
+                        icon: const Icon(Icons.restart_alt_rounded, size: 16),
+                        label: const Text('إعادة ضبط'),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          Expanded(
+            child: IndexedStack(
+              index: _currentIndex,
+              children: pages,
+            ),
+          ),
+        ],
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _currentIndex,
